@@ -2,7 +2,7 @@
     "displayName": "Oblivion",
     "description": "Uber Java mod.",
     "version": "Pre Alpha. Pure experimentation",
-    "minGameVersion": "154",
+    "minGameVersion": "158",
     "author": "JJ",
     "java": true,
     "main": "oblivion.OblivionMod"

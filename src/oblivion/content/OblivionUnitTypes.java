@@ -2,126 +2,303 @@ package oblivion.content;
 
 //General Imports
 import arc.graphics.*;
-import arc.graphics.g2d.*;
 import arc.math.*;
-import arc.math.geom.*;
-import arc.struct.*;
-import arc.util.*;
 
 //Oblivion Imports
 
 //Mindustry Imports
-import arc.graphics.*;
-import arc.math.*;
-import mindustry.ai.types.BuilderAI;
-import mindustry.ai.types.DefenderAI;
-import mindustry.entities.*;
-import mindustry.entities.abilities.*;
+import arc.struct.ObjectSet;
+import arc.struct.Seq;
+import mindustry.Vars;
+import mindustry.entities.abilities.EnergyFieldAbility;
+import mindustry.entities.abilities.StatusFieldAbility;
 import mindustry.entities.bullet.*;
-import mindustry.entities.effect.*;
 import mindustry.entities.part.*;
-import mindustry.entities.pattern.*;
 import mindustry.gen.*;
 import mindustry.graphics.*;
 import mindustry.type.*;
-import mindustry.type.unit.*;
-import mindustry.type.weapons.*;
 import mindustry.content.*;
 
 import static arc.math.Angles.randLenVectors;
-import static arc.graphics.g2d.Draw.*;
 import static arc.graphics.g2d.Lines.stroke;
-import static mindustry.Vars.tilesize;
 
-import static arc.graphics.g2d.Draw.*;
-import static arc.graphics.g2d.Lines.*;
-import static arc.math.Angles.*;
-import static mindustry.Vars.*;
-
+import oblivion.graphics.OblivionPal;
 import oblivion.unit.HadeanUnitType;
 
 
 public class OblivionUnitTypes{
+    public static Seq<StatusEffect> statuses;
     public static UnitType
-    //region standard
+            //region standard
+            //Core Units
+            zeliot,
+            //mech
+            prevail;
 
-    //mech
-    prevail;
     //endregion
 
     public static void load(){
         //region ground attack
 
-        prevail = new HadeanUnitType("prevail"){{
+        //Core Units
+
+        zeliot = new HadeanUnitType("zeliot"){{
+            constructor = LegsUnit::create;
+
+            mineWalls = true;
+            mineFloor = false;
+            mineHardnessScaling = false;
+            mineSpeed = 9f;
+            mineTier = 2;
+            buildSpeed = 1.5f;
+            itemCapacity = 60;
+
             faceTarget = true;
-            drag = 0.1f;
-            speed = 0.5f;
+            drag = 0.3f;
+            speed = 1.25f;
+            hitSize = 10f;
+            health = 1200f;
+            armor = 5f;
+            lightRadius = 5f;
+            lightColor = OblivionPal.LegionStandard;
+
+            legMoveSpace = 0.8f;
+            legContinuousMove = lockLegBase = hovering = true;
+            legSpeed = 0.25f;
+            legCount = 6;
+            legLength = 12f;
+            legExtension = -2f;
+            legBaseOffset = 3f;
+            legMaxLength = 1.2f;
+            legMinLength = 0.8f;
+            legLengthScl = 0.96f;
+            legForwardScl = 1.1f;
+            legGroupSize = 3;
+            rippleScale = 0.2f;
+
+            envDisabled = 0;
+            rotateSpeed = 4f;
+            shadowElevation  = 0.2f;
+            groundLayer = Layer.legUnit - 1f;
+            immunities = ObjectSet.with(StatusEffects.overclock, StatusEffects.disarmed);
+            abilities.add(
+                new StatusFieldAbility(StatusEffects.overclock, 540f, 360f, 40F),
+                new EnergyFieldAbility(10f / 3, 10f, 50f){{
+                    y = 5f;
+                    statusDuration = 80f;
+                    maxTargets = 3;
+                    color = OblivionPal.LegionStandard;
+                    healPercent = 0.5f;
+                    sameTypeHealMult = 0.75f;
+                    status = StatusEffects.shocked;
+                    rotateSpeed = 2f;
+                    sectors = 8;
+                    sectorRad = 0.1f;
+                    effectRadius = 1.5f;
+                    hitBuildings = true;
+                }}
+            );
+            weapons.add(
+                new Weapon("oblivion-energy-weapon"){{
+                    top = false;
+                    shootY = 4f;
+                    reload = 20f;
+                    x = 3f;
+                    y = 2;
+                    alternate = true;
+                    ejectEffect = Fx.none;
+                    recoil = 2f;
+                    shootSound = Sounds.shootScepterSecondary;
+                    layerOffset = -0.001f;
+                    bullet = new BasicBulletType(2.5f, 45){{
+                        lifetime = 40f;
+                        width = 6f;
+                        height = 8f;
+                        backColor = trailColor = OblivionPal.LegionStandard;
+                        shootEffect = OblivionFx.LegionFlairSmall;
+                        smokeEffect = Fx.none;
+                        frontColor = Color.white;
+                        trailLength = 8;
+                        trailWidth = 1f;
+                        healPercent = 0.5f;
+                        homingPower = 05f;
+                        homingDelay = 10f;
+                        despawnEffect = hitEffect = Fx.hitBulletColor;
+                        trailEffect = Fx.missileTrail;
+                        trailParam = 1.6f;
+                        trailInterval = 2f;
+                    }};
+                }}
+            );
+        }};
+
+        //Ancient Artifacts
+        prevail = new HadeanUnitType("prevail"){{
+            constructor = LegsUnit::create;
+            faceTarget = true;
+            drag = 0.5f;
+            speed = 1.5f;
             hitSize = 26f;
-            health = 46000;
-            armor = 32f;
-            lightRadius = 300f;
+            health = 1750000f;
+            armor = 120f;
+            lightRadius = 750f;
             lightColor = Color.valueOf("ff4f00");
-
-
             legCount = 6;
             legMoveSpace = 0.8f;
             legLength = 75f;
             stepShake = 1f;
-            legLengthScl = 0.93f;
             rippleScale = 3f;
             legSpeed = 0.19f;
-            lockLegBase = true;
-            legContinuousMove = true;
-            legExtension = -18;
-            legForwardScl = 1;
+            legContinuousMove = lockLegBase = hovering = true;
+            legExtension = -18f;
+            legForwardScl = 1f;
             envDisabled = 0;
-            legBaseOffset = 10;
-            legPairOffset = 5;
+            legBaseOffset = 10f;
+            legPairOffset = 5f;
             rotateSpeed = 1.5f;
-            legSplashDamage = 120;
-
-            legSplashRange = 60;
-
-            hovering = true;
-            shadowElevation = 1.2f;
+            legSplashDamage = 620f;
+            legSplashRange = 60f;
+            shadowElevation  = 1.2f;
             groundLayer = Layer.legUnit + 1f;
 
-            for(int i = 0; i < 5; i++){
+            abilities.add(
+                    new EnergyFieldAbility(450f, 65f, 220f){{
+                        y = 5f;
+                        statusDuration = 900f;
+                        maxTargets = 15;
+                        color = Color.valueOf("feb380");
+                        healPercent = 1.25f;
+                        sameTypeHealMult = 0.75f;
+                        status = StatusEffects.melting;
+                        rotateSpeed = 2f;
+                        sectors = 1;
+                        sectorRad = 2f;
+                        effectRadius = 5f;
+                        hitBuildings = false;
+                    }});
+
+            for(int i = 0; i < 4; i++){
                 int fi = i;
-                parts.add(new RegionPart("-spine"){{
-                    y = 21f / 4f - 45f / 4f * fi / 4f;
-                    moveX = 21f / 4f + Mathf.slope(fi / 4f) * 1.25f;
-                    moveRot = 10f - fi * 14f;
-                    float fin = fi  / 4f;
-                    progress = PartProgress.recoil.inv().mul(1.3f).add(0.1f).sustain(fin * 0.34f, 0.14f, 0.14f);
-                    layerOffset = -0.001f;
+                parts.add(new RegionPart("-wing"){{
+                    under = true;
                     mirror = true;
+                    layerOffset = -0.001f;
+                    heatColor = OblivionPal.HadeanLightFlame;
+                    heatProgress = PartProgress.heat.add(0.2F).min(PartProgress.warmup);
+                    progress = PartProgress.warmup.blend(PartProgress.warmup, 0.1F);
+                    x = 12F / fi;
+                    y = -5F / fi;
+                    moveX = 10F / fi;
+                    moveRot = 90F / fi;
                 }});
             }
-
-            weapons.add(new Weapon("prevail-cannon"){{
-                reload = 3f;
-                x = 30f;
-                y = 0f;
-                top = false;
-                ejectEffect = Fx.none;
-                bullet = new BasicBulletType(2.5f, 9){{
-                    width = 0.1f;
-                    height = 0.1f;
-                    speed = 8f;
-                    damage = 42f;
-                    despawnEffect= Fx.none;
-                    status = StatusEffects.melting;
-                    hittable = false;
-                    lightOpacity = 0;
-                    reflectable = false;
-                    statusDuration = 60f * 25;
-                    lifetime = 60f;
-                    pierce = true;
-                    pierceBuilding = true;
-                    incendAmount = 15;
-                }};
-            }});
+            weapons.add(
+                    new Weapon("oblivion-prevail-cannon"){{
+                        reload = 3f;
+                        x = 30f;
+                        y = 0f;
+                        shootSound = Sounds.shootFlame;
+                        inaccuracy = 4f;
+                        shoot.shots = 6;
+                        shootY = 25f;
+                        shootCone = 50f;
+                        rotateSpeed = 1.5f;
+                        top = true;
+                        rotate = true;
+                        rotationLimit = 30f;
+                        layerOffset = -0.001f;
+                        bullet = new BasicBulletType(8f, 1500){{
+                            width = height = 0.1f;
+                            despawnEffect = Fx.none;
+                            status = StatusEffects.melting;
+                            shootEffect = OblivionFx.shootPrevailFlame;
+                            smokeEffect = OblivionFx.shootPrevailSmoke;
+                            lightOpacity = 0f;
+                            reflectable = hittable = false;
+                            statusDuration = 1500f;
+                            lifetime = 20f;
+                            pierce = pierceBuilding = true;
+                            incendAmount = 15;
+                        }};
+                    }},
+                    new Weapon("oblivion-large-hadean-underCannon"){{
+                        reload = 3f;
+                        x = 11f;
+                        y = 12f;
+                        shootSound = Sounds.shootScepter;
+                        inaccuracy = 4f;
+                        shoot.shots = 6;
+                        shootY = 10f;
+                        shootCone = 3f;
+                        rotateSpeed = 1.5f;
+                        reload = 20f;
+                        top = false;
+                        rotate = false;
+                        alternate = true;
+                        shoot.shots = 5;
+                        shoot.shotDelay = 3f;
+                        bullet = new BasicBulletType(16f, 250){{
+                            width = 8f;
+                            height = 35f;
+                            despawnEffect = Fx.none;
+                            status = StatusEffects.melting;
+                            shootEffect = OblivionFx.shootPrevailGunner;
+                            smokeEffect = Fx.none;
+                            lightOpacity = 12f;
+                            statusDuration = 1500f;
+                            lifetime = 40f;
+                            pierce = pierceBuilding = true;
+                            trailRotation = true;
+                            splashDamage = 90f;
+                            splashDamageRadius = 10f;
+                            pierceCap = 2;
+                            trailEffect = Fx.disperseTrail;
+                            trailParam = 1.6f;
+                            trailInterval = 3f;
+                            trailChance = 1f;
+                            incendAmount = 0;
+                        }};
+                    }},
+                    new Weapon("oblivion-large-hadean-underCannon"){{
+                        reload = 3f;
+                        x = -7f;
+                        y = 14f;
+                        shootSound = Sounds.shootScepter;
+                        layerOffset = -1E-4f;
+                        inaccuracy = 4f;
+                        shoot.shots = 6;
+                        shootY = 10f;
+                        shootCone = 3f;
+                        rotateSpeed = 1.5f;
+                        reload = 20f;
+                        top = false;
+                        rotate = false;
+                        alternate = true;
+                        shoot.shots = 5;
+                        shoot.shotDelay = 3f;
+                        bullet = new BasicBulletType(16f, 42){{
+                            width = 8f;
+                            height = 35f;
+                            despawnEffect = Fx.none;
+                            status = StatusEffects.melting;
+                            shootEffect = OblivionFx.shootPrevailGunner;
+                            smokeEffect = Fx.none;
+                            lightOpacity = 12f;
+                            statusDuration = 1500f;
+                            lifetime = 40f;
+                            pierce = pierceBuilding = true;
+                            trailRotation = true;
+                            splashDamage = 90f;
+                            splashDamageRadius = 10f;
+                            pierceCap = 2;
+                            trailEffect = Fx.disperseTrail;
+                            trailParam = 1.6f;
+                            trailInterval = 3f;
+                            trailChance = 1f;
+                            incendAmount = 0;
+                        }};
+                    }}
+            );
         }};
         //endregion
     }

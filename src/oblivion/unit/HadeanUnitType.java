@@ -1,5 +1,6 @@
 package oblivion.unit;
 
+import arc.struct.ObjectSet;
 import mindustry.content.StatusEffects;
 import mindustry.type.unit.ErekirUnitType;
 import mindustry.world.meta.Env;
@@ -9,10 +10,10 @@ public class HadeanUnitType extends ErekirUnitType {
 
     public HadeanUnitType(String name) {
         super(name);
-        outlineColor = OblivionPal.HadeanUnitOutline;
+        outlineColor = OblivionPal.OdysseyUnitOutline;
         envDisabled = Env.space;
         outlineRadius = 4;
-        immunities.addAll(StatusEffects.burning, StatusEffects.melting);
+        immunities = ObjectSet.with(StatusEffects.burning, StatusEffects.melting);
         researchCostMultiplier = 7.5f;
     }
 }

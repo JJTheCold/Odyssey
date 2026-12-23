@@ -3,9 +3,7 @@ package oblivion.entities;
 import arc.func.Prov;
 import arc.struct.ObjectMap;
 import arc.struct.Seq;
-import arc.util.Log;
 import oblivion.util.Spawner;
-import mindustry.Vars;
 import mindustry.gen.EntityMapping;
 import mindustry.gen.Entityc;
 

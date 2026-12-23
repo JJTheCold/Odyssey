@@ -9,7 +9,6 @@ import arc.util.Interval;
 import arc.util.Time;
 import arc.util.io.Reads;
 import arc.util.io.Writes;
-import oblivion.content.OblivionFx;
 import oblivion.entities.EntityRegister;
 import mindustry.Vars;
 import mindustry.ai.types.CommandAI;
@@ -17,7 +16,6 @@ import mindustry.audio.SoundLoop;
 import mindustry.content.Fx;
 import mindustry.content.StatusEffects;
 import mindustry.content.UnitTypes;
-import mindustry.entities.Effect;
 import mindustry.entities.Units;
 import mindustry.entities.units.StatusEntry;
 import mindustry.game.EventType;
@@ -29,8 +27,6 @@ import mindustry.type.StatusEffect;
 import mindustry.type.UnitType;
 
 import java.nio.FloatBuffer;
-
-import static mindustry.Vars.tilesize;
 
 public class Spawner extends OblivionBaseEntity implements Syncc, Timedc, Rotc{
 	public Team team = Team.derelict;
@@ -227,6 +223,16 @@ public class Spawner extends OblivionBaseEntity implements Syncc, Timedc, Rotc{
 	@Override
 	public int classId(){
 		return EntityRegister.getID(getClass());
+	}
+
+	@Override
+	public void afterReadAll() {
+
+	}
+
+	@Override
+	public void beforeWrite() {
+
 	}
 
 	@Override

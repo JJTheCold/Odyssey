@@ -65,6 +65,9 @@ public abstract class OblivionBaseEntity implements Posc, Drawc{
     @Override public float y(){ return y; }
     @Override public void y(float y){ this.y = y; }
     @Override public boolean isAdded(){ return added; }
+
+    public abstract boolean isNull();
+
     @Override public boolean serialize(){ return true; }
     @Override public void read(Reads read){
         x = read.f();
