@@ -35,6 +35,7 @@ import mindustry.world.blocks.distribution.*;
 import mindustry.world.consumers.ConsumeLiquid;
 import mindustry.world.draw.*;
 import mindustry.world.meta.Env;
+import oblivion.content.types.OmniDirectionBridge;
 import oblivion.graphics.OblivionPal;
 
 import static arc.graphics.g2d.Draw.*;
@@ -44,6 +45,9 @@ import static mindustry.type.ItemStack.with;
 
 public class OblivionBlocks {
     public static Block
+            //Distribution
+            resourceDriver,
+    //Core
     coreOrigin;
     public static void load(){
 
@@ -64,5 +68,12 @@ public class OblivionBlocks {
             unitCapModifier = 20;
         }};
 
+        resourceDriver = new OmniDirectionBridge("resource-driver"){{
+            requirements(Category.distribution, with(Items.silicon, 80));
+            alwaysUnlocked = true;
+            health = 240;
+            itemCapacity = 20;
+            size = 2;
+        }};
     }
 }

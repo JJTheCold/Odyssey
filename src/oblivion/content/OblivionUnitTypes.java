@@ -9,7 +9,6 @@ import arc.math.*;
 //Mindustry Imports
 import arc.struct.ObjectSet;
 import arc.struct.Seq;
-import mindustry.Vars;
 import mindustry.entities.abilities.EnergyFieldAbility;
 import mindustry.entities.abilities.StatusFieldAbility;
 import mindustry.entities.bullet.*;
@@ -19,15 +18,12 @@ import mindustry.graphics.*;
 import mindustry.type.*;
 import mindustry.content.*;
 
-import static arc.math.Angles.randLenVectors;
-import static arc.graphics.g2d.Lines.stroke;
-
 import oblivion.graphics.OblivionPal;
 import oblivion.unit.HadeanUnitType;
 
 
 public class OblivionUnitTypes{
-    public static Seq<StatusEffect> statuses;
+    //public static Seq<StatusEffect> statuses;
     public static UnitType
             //region standard
             //Core Units
@@ -55,7 +51,7 @@ public class OblivionUnitTypes{
 
             faceTarget = true;
             drag = 0.3f;
-            speed = 1.25f;
+            speed = 0.75f;
             hitSize = 10f;
             health = 1200f;
             armor = 5f;
