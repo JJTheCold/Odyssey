@@ -1,6 +1,7 @@
 package oblivion;
 
 import oblivion.content.OblivionBlocks;
+import oblivion.content.OblivionItems;
 import oblivion.content.OblivionUnitTypes;
 import oblivion.entities.EntityRegister;
 import mindustry.mod.Mod;
@@ -19,5 +20,6 @@ public class OblivionMod extends Mod{
         EntityRegister.load();
         OblivionUnitTypes.load();
         OblivionBlocks.load();
+        OblivionItems.load();
     }
 }

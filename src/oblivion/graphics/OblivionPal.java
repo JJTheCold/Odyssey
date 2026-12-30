@@ -12,6 +12,8 @@ public class OblivionPal {
             DarkSmokeStart = Color.valueOf("FFB570FF"),
             SmokeEnd = Color.valueOf("8B7E7E03"),
 
+            Titan = Color.valueOf("e2c395"),
+
             //Exo Stuff
             ExoAlly = new Color(0, 0, 1, 0.15f),
             ExoHostile = new Color(1, 0, 0, 0.15f);

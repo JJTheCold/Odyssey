@@ -20,16 +20,19 @@ import mindustry.content.*;
 
 import oblivion.graphics.OblivionPal;
 import oblivion.unit.HadeanUnitType;
+import oblivion.unit.LegionUnitType;
 
 
 public class OblivionUnitTypes{
-    //public static Seq<StatusEffect> statuses;
     public static UnitType
-            //region standard
-            //Core Units
-            zeliot,
-            //mech
-            prevail;
+    //region standard
+    //Core Units
+    zeliot,
+    //mech
+    cascade,
+
+    //Relic
+    prevail;
 
     //endregion
 
@@ -42,7 +45,7 @@ public class OblivionUnitTypes{
             constructor = LegsUnit::create;
 
             mineWalls = true;
-            mineFloor = false;
+            mineFloor = true;
             mineHardnessScaling = false;
             mineSpeed = 9f;
             mineTier = 2;
@@ -51,11 +54,12 @@ public class OblivionUnitTypes{
 
             faceTarget = true;
             drag = 0.3f;
-            speed = 0.75f;
+            speed = 1f;
             hitSize = 10f;
             health = 1200f;
             armor = 5f;
-            lightRadius = 5f;
+            lightOpacity = 0.5f;
+            lightRadius = 75f;
             lightColor = OblivionPal.LegionStandard;
 
             legMoveSpace = 0.8f;
@@ -117,14 +121,109 @@ public class OblivionUnitTypes{
                         trailLength = 8;
                         trailWidth = 1f;
                         healPercent = 0.5f;
-                        homingPower = 05f;
+                        homingPower = 0.05f;
                         homingDelay = 10f;
                         despawnEffect = hitEffect = Fx.hitBulletColor;
                         trailEffect = Fx.missileTrail;
                         trailParam = 1.6f;
                         trailInterval = 2f;
+                        collidesTeam = true;
                     }};
                 }}
+            );
+        }};
+        //Mech
+        cascade = new LegionUnitType("cascade"){{
+            constructor = LegsUnit::create;
+            faceTarget = true;
+            drag = 0.5f;
+            speed = 0.5f;
+            hitSize = 30f;
+            health = 35000f;
+            armor = 12f;
+            lightRadius = 250f;
+            lightColor = OblivionPal.LegionStandard;
+            legCount = 6;
+            legMoveSpace = 0.8f;
+            legLength = 75f;
+            stepShake = 1f;
+            rippleScale = 3f;
+            legSpeed = 0.19f;
+            legContinuousMove = lockLegBase = hovering = true;
+            legExtension = -18f;
+            legForwardScl = 1f;
+            envDisabled = 0;
+            legBaseOffset = 10f;
+            legPairOffset = 5f;
+            rotateSpeed = 1.5f;
+            legSplashDamage = 120f;
+            legSplashRange = 60f;
+            shadowElevation  = 1.2f;
+            groundLayer = Layer.legUnit + 1f;
+            weapons.add(
+                new Weapon("oblivion-cascade-cannon"){{
+                    reload = 20 * 8f;
+                    x = 0f;
+                    y = 0f;
+                    shootSound = Sounds.shootArtillery;
+                    inaccuracy = 0f;
+                    shootY = 40f;
+                    shootCone = 10f;
+                    rotateSpeed = 0.5f;
+                    top = true;
+                    rotate = true;
+                    rotationLimit = 120f;
+                    mirror = false;
+                    bullet = new BasicBulletType(12f, 750){{
+                        width = 12f;
+                        height = 30f;
+                        despawnEffect = Fx.hitBulletBig;
+                        status = StatusEffects.shocked;
+                        shootEffect = OblivionFx.LegionFlair;
+                        smokeEffect = Fx.shootSmokeSmite;
+                        trailEffect = Fx.disperseTrail;
+                        lightOpacity = 0f;
+                        reflectable = hittable = false;
+                        statusDuration = 500f;
+                        lifetime = 50f;
+                        pierce = pierceBuilding = true;
+                        incendAmount = 15;
+                        lightningColor = OblivionPal.LegionStandard;
+                        lightningCone = 360;
+                        lightningDamage = 20;
+                        lightningLengthRand = 1;
+                        lightningLength = 5;
+                    }};
+                }},
+                    new Weapon("oblivion-energy-weapon"){{
+                        top = false;
+                        shootY = 4f;
+                        reload = 20f;
+                        x = 20f;
+                        y = 12f;
+                        alternate = true;
+                        ejectEffect = Fx.none;
+                        recoil = 2f;
+                        shootSound = Sounds.shootScepterSecondary;
+                        layerOffset = -0.001f;
+                        bullet = new BasicBulletType(7.5f, 50){{
+                            lifetime = 40f;
+                            width = 6f;
+                            height = 8f;
+                            backColor = trailColor = OblivionPal.LegionStandard;
+                            shootEffect = OblivionFx.LegionFlairSmall;
+                            smokeEffect = Fx.none;
+                            frontColor = Color.white;
+                            trailLength = 12;
+                            trailWidth = 1f;
+                            homingPower = 0.05f;
+                            homingDelay = 10f;
+                            despawnEffect = hitEffect = Fx.hitBulletColor;
+                            trailEffect = Fx.artilleryTrail;
+                            trailParam = 1.6f;
+                            trailInterval = 2f;
+                        }};
+                    }}
             );
         }};
 
